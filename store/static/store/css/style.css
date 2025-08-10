@@ -1,0 +1,34 @@
+/* Custom button colors to match brand */
+.btn-primary {
+  background-color: #D57A66;
+  border-color: #D57A66;
+}
+
+.btn-primary:hover {
+  background-color: #A4523F;
+  border-color: #A4523F;
+}
+
+/* Card hover effect */
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Thumbnail images in product detail */
+.img-thumbnail {
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.img-thumbnail.active {
+  border-color: #D57A66;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .card-body {
+    padding: 1rem;
+  }
+}

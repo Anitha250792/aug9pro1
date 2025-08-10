@@ -1,0 +1,88 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Product Catalog{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Product Catalog</h1>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatechars:100 }}</p>
+                    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+                    <p><strong>Rating:</strong> {{ product.rating }}</p>
+                    <!-- Link to detail page if you have one -->
+                    <a href="#" class="btn btn-primary mt-auto">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+    <!-- Filters -->
+    <form method="get" class="row mb-4">
+        <div class="col-md-3">
+            <label>Category</label>
+            <select class="form-select" name="category">
+                <option value="">All</option>
+                {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label>Price Min</label>
+            <input type="number" class="form-control" name="price_min" value="{{ request.GET.price_min }}">
+        </div>
+
+        <div class="col-md-3">
+            <label>Price Max</label>
+            <input type="number" class="form-control" name="price_max" value="{{ request.GET.price_max }}">
+        </div>
+
+        <div class="col-md-3">
+            <label>Sort By</label>
+            <select class="form-select" name="sort">
+                <option value="">Default</option>
+                <option value="price_asc" {% if request.GET.sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_desc" {% if request.GET.sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                <option value="popularity" {% if request.GET.sort == 'popularity' %}selected{% endif %}>Popularity</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <button class="btn btn-primary" type="submit">Filter</button>
+        </div>
+    </form>
+
+    <!-- Product Grid -->
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description|truncatechars:100 }}</p>
+                    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+                    <p><strong>Rating:</strong> {{ product.rating }}</p>
+                    <a href="{% url 'store:product_detail' product.pk %}" class="btn btn-primary mt-auto">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

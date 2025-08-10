@@ -1,0 +1,44 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Electronics",
+      "parent": null
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Smartphones",
+      "parent": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "name": "SuperPhone X",
+      "description": "Latest smartphone with amazing features",
+      "price": 49999,
+      "category": 2,
+      "image": "products/superphone_x.jpg",
+      "rating": 4.5,
+      "popularity": 150
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "name": "Smart TV 55\"",
+      "description": "Crystal clear 4K smart television",
+      "price": 59999,
+      "category": 1,
+      "image": "products/smart_tv_55.jpg",
+      "rating": 4.7,
+      "popularity": 100
+    }
+  }
+]
